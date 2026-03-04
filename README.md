@@ -34,6 +34,14 @@ npm start
 
 Obs: por enquanto o frontend usa `http://localhost:8080` como base da API (constante em `AuthService`). Para produção (subdomínios diferentes), ajuste essa URL.
 
+## Jornada (telas 1-17)
+
+Para usar as imagens numeradas como referência na UI, coloque os arquivos em:
+
+- `frontend/src/assets/jornada/01.png` ... `frontend/src/assets/jornada/17.png`
+
+E abra `http://localhost:4200/jornada/1` (precisa estar logado).
+
 ## Auth e Segurança
 
 - Cookies:

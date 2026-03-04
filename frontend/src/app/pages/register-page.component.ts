@@ -51,7 +51,7 @@ import { AuthService } from '../auth/auth.service';
 
           <p class="text-sm text-neutral-700">
             Já tem conta?
-            <a class="underline" routerLink="/login">Entrar</a>
+            <a class="underline" routerLink="/pagina/1">Entrar</a>
           </p>
 
           <p *ngIf="error" class="text-sm text-red-700">{{ error }}</p>
@@ -86,7 +86,7 @@ export class RegisterPageComponent {
     this.auth.csrf().subscribe({
       next: () => {
         this.auth.register(this.form.getRawValue()).subscribe({
-          next: () => this.router.navigateByUrl('/'),
+          next: () => this.router.navigateByUrl('/pagina/3'),
           error: (err) => {
             this.error = err?.error?.detail ?? 'Falha ao registrar';
             this.loading = false;

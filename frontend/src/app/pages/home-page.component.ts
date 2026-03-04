@@ -26,7 +26,7 @@ import { AuthService, User } from '../auth/auth.service';
           </button>
           <button
             class="flex-1 rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium"
-            disabled
+            (click)="newQuote()"
           >
             Novo orçamento
           </button>
@@ -53,11 +53,15 @@ export class HomePageComponent {
     this.auth.csrf().subscribe({
       next: () => {
         this.auth.logout().subscribe({
-          next: () => this.router.navigateByUrl('/login'),
-          error: () => this.router.navigateByUrl('/login'),
+          next: () => this.router.navigateByUrl('/pagina/1'),
+          error: () => this.router.navigateByUrl('/pagina/1'),
         });
       },
-      error: () => this.router.navigateByUrl('/login'),
+      error: () => this.router.navigateByUrl('/pagina/1'),
     });
+  }
+
+  newQuote() {
+    this.router.navigateByUrl('/pagina/3');
   }
 }
