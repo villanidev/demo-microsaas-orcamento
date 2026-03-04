@@ -1,29 +1,30 @@
 # MicrosaaS Orçamentos (MVP)
 
 Monorepo com:
+
 - Backend: Java 21 + Spring Boot 3 (REST)
 - Frontend: Angular 17 (standalone) + Tailwind
 - DB: PostgreSQL 15
 
 ## Rodar localmente
 
-1) Subir Postgres
+1. Subir Postgres
 
 ```bash
 docker compose up -d
 ```
 
-2) Backend
+2. Backend
 
 ```bash
 cd backend
-export $(cat ../.env.example | grep -v '^#' | xargs)
+set -a && source ../.env && set +a
 mvn spring-boot:run
 ```
 
 Swagger UI: `http://localhost:8080/swagger-ui.html`
 
-3) Frontend
+3. Frontend
 
 ```bash
 cd frontend
